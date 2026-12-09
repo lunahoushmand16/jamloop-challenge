@@ -174,7 +174,10 @@ and executes the Playwright regression suite.
 This provides automated regression feedback to support
 future releases.
 
-CI execution status: Pending verification on GitHub.
+CI execution status: Successfully verified on GitHub Actions.
+- Workflow status: Passed
+- Total workflow duration: 1 minute 50 seconds
+- Automated test results summary: Enabled
 
 ## 10. Assumptions and Limitations
 
