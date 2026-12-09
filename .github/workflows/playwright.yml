@@ -11,16 +11,49 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 9.15.4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+
+      - name: Publish test results summary
+        if: always()
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+
+          const path = 'test-results/results.json';
+
+          if (!fs.existsSync(path)) {
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              '## Test results unavailable\n');
+            process.exit(0);
+          }
+
+          const { stats } = JSON.parse(fs.readFileSync(path, 'utf8'));
+
+          const summary = [
+            '## Playwright Regression Results',
+            '',
+            '| Metric | Result |',
+            '|---|---:|',
+            `| Total | ${stats.expected + stats.unexpected + stats.skipped + stats.flaky} |`,
+            `| Passed | ${stats.expected} |`,
+            `| Failed | ${stats.unexpected} |`,
+            `| Skipped | ${stats.skipped} |`,
+            `| Flaky | ${stats.flaky} |`,
+            `| Duration | ${(stats.duration / 1000).toFixed(2)} seconds |`,
+            ''
+          ].join('\n');
+
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          EOF
