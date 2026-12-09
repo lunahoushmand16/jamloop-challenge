@@ -52,3 +52,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - Create clear pattern for page metadata, including implementation of breadcrumbs.
 - Set up testing, E2E using Cypress or Playwright, unit testing for component library/highly reusable items using React Testing Library and Vitest or Jest.
 - Set up environment configuration.
+
+## QA Automation Assessment
+
+- [Automation Documentation](./docs/automation-readme.md)
+- [Test Plan](./docs/test-plan.md)
+- [Quality Findings and Recommendations](./docs/bug-report.md)

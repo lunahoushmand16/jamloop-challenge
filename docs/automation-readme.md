@@ -38,6 +38,18 @@ The automation framework covers:
 Known defects and suggested improvements are documented
 separately.
 
+### 3.1. Workflow Selection Rationale
+
+The automated workflows were selected based on business impact, functional risk, and regression value.
+
+- **Authentication:** Protects campaign management from unauthorized access.
+- **Campaign Management:** Covers core business functionality, including campaign creation, editing, and data persistence.
+- **Form Validation:** Reduces the risk of incomplete or invalid campaign submissions.
+- **Targeting:** Verifies selections that directly affect campaign delivery and audience targeting.
+- **Navigation and Smoke Testing:** Ensures application availability and access to essential workflows.
+
+High-value scenarios were prioritized over exhaustive coverage due to the assessment's time constraints.
+
 ## 4. Framework Structure
 
 ```text
@@ -160,7 +172,21 @@ not the overall quality of the application.
 - Screenshots, videos, and traces are retained on failure
   to support debugging.
 
-## 9. Continuous Integration
+### 8.1. Framework Scalability
+
+If the automation suite grows to hundreds of tests, I would:
+
+- Organize test suites by business domain and feature.
+- Introduce reusable component objects and custom fixtures.
+- Centralize test data and environment configurations.
+- Use tags to categorize smoke, regression, and critical-path tests.
+- Implement isolated test data and automated cleanup.
+- Enable parallel execution and CI sharding.
+- Publish test reports and failure artifacts for efficient troubleshooting.
+
+The current framework intentionally remains lightweight to balance maintainability, complexity, and assessment time constraints.
+
+## 9. Continuous Integration (CI) and CI/CD Strategy
 
 A lightweight GitHub Actions workflow is configured to
 execute regression tests on:
@@ -171,13 +197,42 @@ execute regression tests on:
 The workflow installs dependencies, prepares Chromium,
 and executes the Playwright regression suite.
 
-This provides automated regression feedback to support
-future releases.
+An automated test results summary is generated after each
+execution using the Playwright JSON reporter and GitHub
+Actions Summary.
 
-CI execution status: Successfully verified on GitHub Actions.
-- Workflow status: Passed
-- Total workflow duration: 1 minute 50 seconds
-- Automated test results summary: Enabled
+This provides automated regression feedback, improves
+visibility into test results, and supports quality
+validation for future releases.
+
+### CI Execution Results
+
+The regression workflow was successfully verified on GitHub Actions.
+
+| Metric | Result |
+|---|---:|
+| Workflow status | Passed |
+| Successful CI runs | 3 |
+| Total tests | 15 |
+| Passed | 15 |
+| Failed | 0 |
+| Skipped | 0 |
+| Flaky | 0 |
+| Pass rate | 100% |
+| Test execution duration | 67.53 seconds |
+| Total workflow duration | 1 minute 51 seconds |
+
+[View GitHub Actions Results](https://github.com/lunahoushmand16/jamloop-challenge/actions)
+
+### Future CI/CD Integration
+
+In a production CI/CD pipeline, I would use critical
+regression tests as quality gates before deployment,
+configure scheduled nightly regression runs, and execute
+smoke tests after deployment.
+
+The current implementation focuses on continuous
+integration and does not include automated deployment.
 
 ## 10. Assumptions and Limitations
 
